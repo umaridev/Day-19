@@ -1,0 +1,219 @@
+/* General Reset and Setup */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f0f0f0; /* Light mode background */
+    color: #333;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Start content near the top */
+    padding-top: 50px;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* Dark Mode Styles (For Day 3) */
+.dark-mode {
+    background: #282c35;
+    color: #f0f0f0;
+}
+.dark-mode .container {
+    background: #3a3f4a;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+}
+.dark-mode .todo-list .todo-item {
+    background: #4a505b;
+}
+.dark-mode .todo-list .todo-item button {
+    background: #5a606b;
+    color: #f0f0f0;
+}
+.dark-mode .todo-list .todo-item.completed {
+    color: #a9b7c6;
+}
+.dark-mode .todo-input {
+    background: #4a505b;
+    color: #f0f0f0;
+    border-color: #5a606b;
+}
+
+
+/* Main Container */
+.container {
+    width: 90%;
+    max-width: 600px;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #4a90e2;
+}
+
+/* Form and Input Styling */
+.todo-form {
+    display: flex;
+    margin-bottom: 30px;
+}
+
+.todo-input {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: 2px solid #ccc;
+    border-radius: 5px 0 0 5px;
+    font-size: 16px;
+    outline: none;
+}
+.todo-input:focus {
+    border-color: #4a90e2;
+}
+
+.todo-button {
+    background: #4a90e2;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.todo-button:hover {
+    background: #357ab8;
+}
+
+/* Task List Styling */
+.todo-list {
+    list-style: none;
+}
+
+.todo-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0;
+    padding: 10px;
+    background: #f9f9f9;
+    border-radius: 5px;
+    transition: all 0.5s ease;
+    min-height: 50px;
+}
+
+.todo-item .task-text {
+    flex-grow: 1;
+    padding: 0 10px;
+    cursor: pointer;
+    word-wrap: break-word; /* Ensure long words wrap */
+}
+
+/* Complete/Delete Buttons */
+.complete-btn, .trash-btn {
+    background: none;
+    color: #fff;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-left: 5px;
+    border-radius: 3px;
+    transition: background 0.3s;
+}
+
+.complete-btn {
+    background: #5cb85c; /* Green */
+}
+.complete-btn:hover {
+    background: #4cae4c;
+}
+
+.trash-btn {
+    background: #d9534f; /* Red */
+}
+.trash-btn:hover {
+    background: #c9302c;
+}
+
+/* Completion Effect */
+.completed {
+    text-decoration: line-through;
+    opacity: 0.6;
+    color: #777;
+    transition: all 0.5s ease;
+}
+
+/* Day 3: Filter & Counter */
+.todo-container {
+    padding-bottom: 20px;
+}
+.select {
+    margin-bottom: 15px;
+}
+.filter-todo {
+    padding: 8px 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    background: white;
+    font-size: 15px;
+}
+.task-counter {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+    font-size: 14px;
+    color: #666;
+}
+#total-count, #pending-count, #completed-count {
+    font-weight: bold;
+    color: #4a90e2;
+}
+
+/* Day 3: Theme Toggle Button */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #4a90e2;
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: background 0.3s;
+}
+.theme-toggle:hover {
+    background: #357ab8;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .todo-form {
+        flex-direction: column;
+    }
+    .todo-input {
+        border-radius: 5px;
+        margin-bottom: 10px;
+    }
+    .todo-button {
+        border-radius: 5px;
+        justify-content: center;
+    }
+    .container {
+        padding: 20px 15px;
+    }
+}
